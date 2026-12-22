@@ -1,10 +1,18 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
+        freq = {}
+
+        for index , num in enumerate(nums):
+
+            comp = target - num
+            
+            if comp in freq:
+                return (index,freq[comp])
+            else:
+                freq[num] = index
+
+            
         
-        for i in range(len(nums)):
-            for j in range(i+1,len(nums)):
-                if nums[i] + nums[j] == target:
-                    return [i,j]
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
