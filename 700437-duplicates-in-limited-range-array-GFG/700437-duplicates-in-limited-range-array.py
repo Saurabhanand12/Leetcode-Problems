@@ -1,19 +1,15 @@
 class Solution:
     def findDuplicates(self, arr: list[int]) -> list[int]:
         # code here
-        freq = {}
+        seen = set()
         ans = []
         
         for num in arr:
-            if num in freq:
-                freq[num] += 1
-            else:
-                freq[num] = 1
-                
-        
-        for num in freq:
-            if freq[num] > 1 :
+            if num in seen:
                 ans.append(num)
+            else:
+                seen.add(num)
+        
                 
         return ans
                 
