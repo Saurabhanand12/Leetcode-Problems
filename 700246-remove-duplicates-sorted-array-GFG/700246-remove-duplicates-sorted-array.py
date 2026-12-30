@@ -1,21 +1,16 @@
 class Solution:
     def removeDuplicates(self, arr: list[int]) -> list[int]:
-        val = set()
-        # code here
+        seen = set()
+        result = []
+        
         for num in arr:
-            val.add(num)
-            
+            if num not in seen:
+                seen.add(num)
+                result.append(num)
+                
+                
         
-        ans = []
-        
-        for num in val:
-            ans.append(num)
-            
-        
-        ans.sort()
-            
-    
-        return ans;
+        return result
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
